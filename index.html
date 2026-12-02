@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yogendra R · Junior Frontend Developer</title>
+<meta name="description" content="Junior Frontend developer building responsive React admin and catalog applications.">
+<meta property="og:title" content="Yogendra R · Junior Frontend Developer">
+<meta property="og:description" content="React, Material UI and Redux Toolkit. Currently building Mperito at Mindsclik.">
+<style>
+:root{--bg:#05030f;--ink:#e8e6f5;--mute:#9a96bd;--violet:#8b5cf6;--cyan:#22d3ee;--gold:#fde68a;--glass:rgba(24,18,58,.45);--line:rgba(167,139,250,.22);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+.sky{position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse 60% 40% at 80% 10%,rgba(139,92,246,.18),transparent 70%),radial-gradient(ellipse 50% 40% at 10% 90%,rgba(34,211,238,.12),transparent 70%),linear-gradient(160deg,#05030f,#0b0a2a 55%,#1a0b3b)}
+.band{position:fixed;left:-25%;top:25%;width:150%;height:46%;z-index:-2;transform:rotate(-24deg);background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(236,180,255,.22),rgba(139,92,246,.14) 40%,transparent 72%);filter:blur(34px);animation:drift 40s ease-in-out infinite alternate}
+@keyframes drift{to{transform:rotate(-21deg) translateY(30px)}}
+canvas{position:fixed;inset:0;z-index:-1;width:100%;height:100%}
+.glow{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(600px circle at var(--x,50%) var(--y,30%),rgba(139,92,246,.14),transparent 70%)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;display:flex;gap:64px;position:relative;z-index:1}
+header{width:42%;max-width:420px;height:100vh;position:sticky;top:0;display:flex;flex-direction:column;justify-content:space-between;padding:88px 0}
+h1{margin:0;font:700 clamp(2.4rem,5vw,3.2rem)/1.05 "Sora","Space Grotesk",system-ui,sans-serif;background:linear-gradient(100deg,#fff,#c4b5fd 45%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2.role{margin:14px 0 0;font:500 1.15rem "Sora",system-ui,sans-serif;color:var(--gold)}
+.tag{max-width:320px;color:var(--mute);margin-top:14px}
+nav ul{list-style:none;margin:48px 0 0;padding:0}
+nav a{display:flex;align-items:center;gap:14px;padding:7px 0;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);transition:color .2s}
+nav a::before{content:"";width:28px;height:1px;background:var(--mute);transition:width .25s,background .25s}
+nav a:hover,nav a.on{color:var(--ink)}
+nav a:hover::before,nav a.on::before{width:64px;background:var(--cyan)}
+.soc{display:flex;gap:18px;list-style:none;padding:0;margin:0}
+.soc a{color:var(--mute);font-size:.85rem;transition:color .2s}.soc a:hover{color:var(--cyan)}
+main{flex:1;padding:88px 0 40px;min-width:0}
+section{margin-bottom:96px}
+h3{font:600 1.5rem "Sora",system-ui,sans-serif;margin:0 0 24px}
+.mob{display:none}
+p{margin:0 0 14px;color:#c7c3e3}
+.card{display:block;padding:20px 22px;margin:0 -22px 12px;border:1px solid transparent;border-radius:14px;transition:background .25s,border-color .25s,box-shadow .25s}
+.list:hover .card{opacity:.5}.list .card:hover{opacity:1;background:var(--glass);border-color:var(--line);box-shadow:0 0 40px rgba(139,92,246,.18);backdrop-filter:blur(10px)}
+.card h4{margin:0 0 4px;font-size:1.05rem;color:var(--ink)}
+.card h4 em{font-style:normal;color:var(--cyan)}
+.when{font:500 .78rem "JetBrains Mono",ui-monospace,monospace;color:var(--mute);margin-bottom:8px}
+.card ul{margin:8px 0 0;padding-left:18px;color:#bdb8dc;font-size:.95rem}.card li{margin-bottom:5px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{font:500 .75rem "JetBrains Mono",ui-monospace,monospace;padding:4px 12px;border-radius:99px;color:#a5f3fc;background:rgba(34,211,238,.09);border:1px solid rgba(34,211,238,.3);box-shadow:0 0 12px rgba(34,211,238,.12)}
+.pill.v{color:#ddd6fe;background:rgba(139,92,246,.12);border-color:rgba(139,92,246,.4);box-shadow:0 0 12px rgba(139,92,246,.15)}
+.links{display:flex;gap:16px;margin-top:12px;font-size:.88rem}.links a{color:var(--gold);border-bottom:1px solid transparent}.links a:hover{border-color:var(--gold)}
+.sk{margin-bottom:22px}.sk h5{margin:0 0 4px;font:500 .8rem "JetBrains Mono",ui-monospace,monospace;color:var(--mute)}
+.readme{border:1px solid var(--line);border-radius:14px;background:var(--glass);backdrop-filter:blur(10px);overflow:hidden}
+.readme .bar{padding:10px 18px;border-bottom:1px solid var(--line);font:.78rem "JetBrains Mono",ui-monospace,monospace;color:var(--mute)}
+.readme pre{margin:0;padding:20px;overflow-x:auto;font:.86rem/1.8 "JetBrains Mono",ui-monospace,monospace;color:#d9d4f5}
+.k{color:var(--violet)}.s{color:var(--gold)}.c{color:var(--mute)}
+.btn{display:inline-block;padding:12px 24px;border-radius:10px;border:1px solid var(--cyan);color:var(--cyan);font-weight:500;transition:background .2s,box-shadow .2s}
+.btn:hover{background:rgba(34,211,238,.12);box-shadow:0 0 28px rgba(34,211,238,.3)}
+.btn.fill{background:linear-gradient(100deg,var(--violet),#6366f1);border-color:transparent;color:#fff}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+footer{color:var(--mute);font-size:.85rem;padding-bottom:40px}
+.mtop{display:none}
+@media(max-width:900px){
+.wrap{display:block;padding:0 20px}
+header{position:static;width:auto;max-width:none;height:auto;padding:56px 0 0}
+nav{display:none}.soc{margin-top:24px}
+main{padding-top:48px}.card{margin:0 -14px 10px;padding:16px 14px}.list:hover .card{opacity:1}
+}
+@media(prefers-reduced-motion:reduce){.band{animation:none}html{scroll-behavior:auto}}
+.min canvas,.min .band{display:none}
+</style>
+</head>
+<body>
+<div class="sky"></div><div class="band"></div><canvas id="stars" aria-hidden="true"></canvas><div class="glow" id="glow"></div>
+<div class="wrap">
+<header>
+  <div>
+    <h1>Yogendra R</h1>
+    <h2 class="role">Junior Frontend Developer</h2>
+    <p class="tag">I build responsive admin and catalog interfaces with React, and I like making complex workflows feel simple.</p>
+    <nav aria-label="Sections"><ul>
+      <li><a href="#about" class="on">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li><li><a href="#readme">README</a></li><li><a href="#contact">Contact</a></li>
+    </ul></nav>
+  </div>
+  <ul class="soc">
+    <li><a href="https://github.com/yogendra-2003" rel="noopener" target="_blank">GitHub</a></li>
+    <li><a href="https://linkedin.com/in/yogendra2k3" rel="noopener" target="_blank">LinkedIn</a></li>
+    <li><a href="mailto:ryogendra312@gmail.com">Email</a></li>
+    <li><button id="calm" style="background:none;border:0;color:var(--mute);font:inherit;font-size:.85rem;cursor:pointer;padding:0" aria-pressed="false">Calm sky</button></li>
+  </ul>
+</header>
+
+<main>
+<section id="about"><h3>About</h3>
+  <p>I’m a Junior frontend developer with over a year of experience, including my internship, building responsive admin and catalog applications in React.js, JavaScript, Material UI and Redux Toolkit.</p>
+  <p>My day-to-day is reusable components, REST API integration, form validation and tracking down bugs. I’m currently working on <b style="color:var(--gold)">Mperito</b>, an e-commerce catalog admin platform at Mindsclik Digital Solutions in Bangalore.</p>
+  <p>Outside of work I build small React apps to sharpen my skills, and I use AI tools like Claude and ChatGPT for research, debugging and learning.</p>
+</section>
+
+<section id="experience"><h3>Experience</h3>
+  <div class="list">
+  <a class="card" href="#experience"><div class="when">Jan 2026 – Present</div><h4>Junior Software Developer · <em>Mindsclik Digital Solutions</em></h4>
+    <ul><li>Build and maintain frontend modules for Mperito, a catalog admin application.</li><li>Create reusable React components for catalog management workflows.</li><li>Integrate REST APIs with Axios, covering loading states, errors and dynamic rendering.</li><li>Implement dynamic forms with Formik and Yup, and manage state with Redux Toolkit.</li><li>Fix UI, API and validation issues with the team through Git and GitHub.</li></ul>
+    <div class="pills"><span class="pill">React.js</span><span class="pill">Material UI</span><span class="pill">Redux Toolkit</span><span class="pill">Axios</span><span class="pill">Formik</span><span class="pill">Yup</span></div></a>
+  <a class="card" href="#experience"><div class="when">Aug 2025 – Dec 2025</div><h4>Software Developer Intern · <em>Mindsclik Digital Solutions</em></h4>
+    <ul><li>Contributed to frontend development with React.js, JavaScript, HTML and CSS.</li><li>Extended features using existing components and API data, and helped with debugging and testing.</li></ul>
+    <div class="pills"><span class="pill">React.js</span><span class="pill">JavaScript</span><span class="pill">HTML</span><span class="pill">CSS</span></div></a>
+  </div>
+  <p style="margin-top:20px"><a class="btn" href="resume.pdf" download>Download resume</a></p>
+</section>
+
+<section id="projects"><h3>Projects</h3>
+  <div class="list">
+  <div class="card"><h4>Mperito · <em>E-commerce admin and catalog platform</em></h4>
+    <p>Admin interfaces for product, variant, promotion, payment and catalog management, with CRUD, forms, validation, routing and configurable product and promotion features.</p>
+    <div class="pills"><span class="pill v">React.js</span><span class="pill v">Material UI</span><span class="pill v">Axios</span><span class="pill v">Redux Toolkit</span></div></div>
+  <div class="card"><h4>React Task Manager</h4>
+    <p>Add, edit, delete and complete tasks, with All, Active and Completed filters and live statistics. Tasks persist across refreshes.</p>
+    <div class="pills"><span class="pill v">React.js</span><span class="pill v">Vite</span><span class="pill v">localStorage</span></div>
+    <div class="links"><a href="https://github.com/yogendra-2003" target="_blank" rel="noopener">GitHub</a><a href="https://react-task-manager-ten-pi.vercel.app/" target="_blank" rel="noopener">Live demo</a></div></div>
+  <div class="card"><h4>Job Application Tracker</h4>
+    <p>A dashboard for companies, roles, application dates and hiring statuses, with search and status filters.</p>
+    <div class="pills"><span class="pill v">React.js</span><span class="pill v">Vite</span><span class="pill v">localStorage</span></div>
+    <div class="links"><a href="https://github.com/yogendra-2003" target="_blank" rel="noopener">GitHub</a><a href="https://job-application-tracker-eight-omega.vercel.app/" target="_blank" rel="noopener">Live demo</a></div></div>
+  <div class="card"><h4>Smart Stock Manager</h4>
+    <p>An inventory dashboard for products, categories, prices and stock, with automatic inventory value and low-stock indicators.</p>
+    <div class="pills"><span class="pill v">React.js</span><span class="pill v">Vite</span><span class="pill v">localStorage</span></div>
+    <div class="links"><a href="https://github.com/yogendra-2003" target="_blank" rel="noopener">GitHub</a><a href="https://smart-stock-manager-cyan.vercel.app/" target="_blank" rel="noopener">Live demo</a></div></div>
+  </div>
+</section>
+
+<section id="skills"><h3>Skills</h3>
+  <div class="sk"><h5>Frontend</h5><div class="pills"><span class="pill">React.js</span><span class="pill">TypeScript</span><span class="pill">JavaScript</span><span class="pill">HTML</span><span class="pill">CSS</span><span class="pill">Material UI</span><span class="pill">Tailwind CSS</span></div></div>
+  <div class="sk"><h5>API and state</h5><div class="pills"><span class="pill v">REST APIs</span><span class="pill v">Axios</span><span class="pill v">Redux Toolkit</span><span class="pill v">Formik</span><span class="pill v">Yup</span></div></div>
+  <div class="sk"><h5>Languages and data</h5><div class="pills"><span class="pill">Python</span><span class="pill">SQL</span><span class="pill">Databases</span></div></div>
+  <div class="sk"><h5>Concepts</h5><div class="pills"><span class="pill v">Reusable components</span><span class="pill v">CRUD</span><span class="pill v">Responsive UI</span><span class="pill v">SDLC</span></div></div>
+  <div class="sk"><h5>Tools</h5><div class="pills"><span class="pill">Git</span><span class="pill">GitHub</span><span class="pill">VS Code</span><span class="pill">Chrome DevTools</span><span class="pill">Claude</span><span class="pill">ChatGPT</span><span class="pill">Perplexity</span><span class="pill">Copilot</span></div></div>
+</section>
+
+<section id="education"><h3>Education and achievements</h3>
+  <div class="list">
+  <div class="card"><div class="when">2021 – 2025</div><h4>B.E. Computer Science Engineering · <em>Mepco Schlenk Engineering College</em></h4><p>Sivakasi · CGPA 7.73</p></div>
+  <div class="card"><div class="when">2021</div><h4>Class XII · <em>CEOA Matriculation Higher Secondary School</em></h4><p>Madurai · 92%</p></div>
+  <div class="card"><div class="when">2019</div><h4>Class X · <em>CEOA Matriculation Higher Secondary School</em></h4><p>Madurai · 91%</p></div>
+  <div class="card"><h4>NPTEL certification</h4><p>Problem Solving Through Programming in C, offered by IIT Kharagpur.</p></div>
+  <div class="card"><h4>Smart India Hackathon (Internals)</h4><p>Took part and worked on real-time problem solving as a team.</p></div>
+  </div>
+</section>
+
+<section id="readme"><h3>README</h3>
+  <div class="readme"><div class="bar">yogendra-2003 / README.md</div>
+<pre><span class="k">const</span> yogendra = {
+  <span class="k">role</span>: <span class="s">"Junior Frontend Developer"</span>,
+  <span class="k">location</span>: <span class="s">"Bangalore, India"</span>,
+  <span class="k">workingOn</span>: <span class="s">"Mperito, an e-commerce catalog admin"</span>,
+  <span class="k">stack</span>: [<span class="s">"React"</span>, <span class="s">"Material UI"</span>, <span class="s">"Redux Toolkit"</span>],
+  <span class="k">learning</span>: [<span class="s">"TypeScript"</span>, <span class="s">"Tailwind CSS"</span>],
+  <span class="k">reachMe</span>: <span class="s">"ryogendra312@gmail.com"</span>
+};</pre></div>
+</section>
+
+<section id="contact"><h3>Get in touch</h3>
+  <p>I’m open to frontend roles and interesting projects. My inbox is open, so say hello.</p>
+  <div class="row"><a class="btn fill" href="mailto:ryogendra312@gmail.com">Email me</a><a class="btn" href="resume.pdf" download>Download resume</a><a class="btn" href="tel:+919629971261">+91 96299 71261</a></div>
+</section>
+
+<footer>Designed and built by Yogendra R. <a href="#about" style="color:var(--cyan)">Back to top</a></footer>
+</main>
+</div>
+
+<script>
+(function(){
+var c=document.getElementById('stars'),x=c.getContext('2d'),w,h,S=[],mq=matchMedia('(prefers-reduced-motion:reduce)').matches,calm=mq,sy=0,shoot=null;
+function size(){var d=Math.min(devicePixelRatio||1,2);w=c.width=innerWidth*d;h=c.height=innerHeight*d;x.setTransform(d,0,0,d,0,0);w/=d;h/=d;
+ S=[];[[110,.6,.02],[70,1.1,.05],[28,1.8,.1]].forEach(function(l,i){for(var j=0;j<l[0];j++)S.push({x:Math.random()*w,y:Math.random()*h,r:l[1]*(.6+Math.random()*.6),p:l[2],t:Math.random()*6,s:.4+Math.random()*1.4,g:i==2&&Math.random()<.4})})}
+size();addEventListener('resize',size);addEventListener('scroll',function(){sy=scrollY},{passive:true});
+function draw(t){x.clearRect(0,0,w,h);
+ S.forEach(function(s){var y=((s.y-sy*s.p)%h+h)%h,a=calm?.7:.45+.55*Math.sin(t/1000*s.s+s.t);
+  x.globalAlpha=Math.max(.1,a);x.fillStyle=s.g?'#fde68a':'#ffffff';x.beginPath();x.arc(s.x,y,s.r,0,6.3);x.fill()});
+ if(!calm){if(!shoot&&Math.random()<.002)shoot={x:Math.random()*w*.8,y:Math.random()*h*.4,l:0};
+  if(shoot){shoot.l+=9;shoot.x+=9;shoot.y+=4;x.globalAlpha=1-shoot.l/220;var g=x.createLinearGradient(shoot.x,shoot.y,shoot.x-90,shoot.y-40);g.addColorStop(0,'#fff');g.addColorStop(1,'transparent');x.strokeStyle=g;x.lineWidth=1.5;x.beginPath();x.moveTo(shoot.x,shoot.y);x.lineTo(shoot.x-90,shoot.y-40);x.stroke();if(shoot.l>220)shoot=null}}
+ requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+var b=document.getElementById('calm');b.onclick=function(){calm=!calm;b.setAttribute('aria-pressed',calm);b.textContent=calm?'Full sky':'Calm sky';document.body.classList.toggle('min',calm)};
+var gl=document.getElementById('glow');addEventListener('pointermove',function(e){gl.style.setProperty('--x',e.clientX+'px');gl.style.setProperty('--y',e.clientY+'px')});
+var links=[].slice.call(document.querySelectorAll('nav a')),secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id)})})},{rootMargin:'-35% 0px -55% 0px'}).observe&&secs.forEach(function(s){});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id)})})},{rootMargin:'-35% 0px -55% 0px'});
+secs.forEach(function(s){io.observe(s)});
+})();
+</script>
+</body>
+</html>
